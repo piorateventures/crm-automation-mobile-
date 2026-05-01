@@ -1,0 +1,40 @@
+{
+  "name": "crm-automation-mobile",
+  "version": "2.0.0",
+  "description": "Premium Lead Management System with Google Sheets Integration",
+  "main": "index.html",
+  "scripts": {
+    "start": "node scripts/dev-server.js",
+    "dev": "node scripts/dev-server.js",
+    "serve": "npx http-server . -p 3000 -o",
+    "build": "echo 'No build step required - static files'",
+    "test": "echo 'No tests specified'",
+    "check": "node --check js/app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/piorateventures/crm-automation-mobile-.git"
+  },
+  "keywords": [
+    "crm",
+    "lead-management",
+    "google-sheets",
+    "mobile-first",
+    "javascript",
+    "automation",
+    "sales",
+    "tracking"
+  ],
+  "author": "Piorate Ventures",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/piorateventures/crm-automation-mobile-/issues"
+  },
+  "homepage": "https://piorateventures.github.io/crm-automation-mobile-/",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

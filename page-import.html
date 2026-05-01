@@ -1,0 +1,33 @@
+<!-- page-import -->
+<section id="page-import" class="page">
+    <header class="top-bar">
+      <h1 class="top-bar-title" style="flex:1">Import Leads</h1>
+    </header>
+    <div class="form-body">
+      <h2 class="form-h">Upload CSV</h2>
+      <p class="form-sub">Import leads from a CSV file. Make sure the file has columns for 'Phone Number', 'Email', 'Business Name', 'Website', 'Details', and 'Summary of Business'.</p>
+      
+      <label class="lbl">Campaign Name</label>
+      <div class="field">
+        <input type="text" id="import-campaign-name" placeholder="e.g. Q2 Marketing Push">
+      </div>
+
+      <label class="lbl">CSV File</label>
+      <div class="field">
+        <input type="file" id="import-csv-file" accept=".csv">
+      </div>
+
+      <div class="info-card">
+        <span class="material-icons-round info-ic">info</span>
+        <div>
+          <strong class="info-h">CSV Format</strong>
+          <p>The first row of the CSV should be the header with column names like 'Phone Number', 'Email', etc. The order of columns does not matter.</p>
+        </div>
+      </div>
+    </div>
+    <div class="sticky-bot">
+      <button class="btn-primary" onclick="uploadCSV()">
+        <span class="material-icons-round">upload</span> Upload & Process
+      </button>
+    </div>
+  </section>

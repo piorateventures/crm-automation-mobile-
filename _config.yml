@@ -1,0 +1,28 @@
+# GitHub Pages Configuration
+title: "CRM Automation Mobile"
+description: "Premium Lead Management System with Google Sheets Integration"
+url: "https://piorateventures.github.io"
+baseurl: "/crm-automation-mobile-"
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+theme: minima
+
+# Exclude files from processing
+exclude:
+  - node_modules/
+  - scripts/
+  - "*.md"
+  - backend/
+  - .gitignore
+  - package.json
+
+# Include files
+include:
+  - _redirects
+
+# GitHub Pages settings
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap

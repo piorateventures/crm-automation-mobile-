@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CRM – Sales Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ====== TOAST ====== -->
+  <div id="toast" class="toast hidden">
+    <span class="material-icons-round toast-icon">check_circle</span>
+    <span id="toast-msg">Success</span>
+  </div>
+
+  <!-- ====== APP ====== -->
+  <div id="app">
+
+    <!-- ===== PAGE: HOME ===== -->
+    <section id="page-home" class="page active">
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <div class="avatar-profile">CG</div>
+          <h1 class="top-bar-title">Sales Dashboard</h1>
+        </div>
+        <button class="icon-btn"><span class="material-icons-round">notifications_none</span></button>
+      </header>
+
+      <div class="sec-head">
+        <h3>Earnings Overview</h3>
+        <p class="sync-status"><span id="home-sync-text">UPDATED JUST NOW</span></p>
+      </div>
+      <div class="earnings-grid">
+        <div class="earnings-card clickable" onclick="adjustManualEarnings()" title="Click to adjust earnings">
+          <div class="earnings-card-header">
+            <div class="earnings-icon-wrap green">
+              <span class="material-icons-round">calendar_today</span>
+            </div>
+            <span>TODAY (CLICK TO EDIT)</span>
+          </div>
+          <div class="earnings-value" id="home-today-earnings">$0.00</div>
+          <div class="earnings-trend green" id="home-today-trend">+0%</div>
+        </div>
+        <div class="earnings-card">
+          <div class="earnings-card-header">
+            <div class="earnings-icon-wrap blue">
+              <span class="material-icons-round">bar_chart</span>
+            </div>
+            <span>THIS MONTH</span>
+          </div>
+          <div class="earnings-value" id="home-month-earnings">$0.00</div>
+          <div class="earnings-trend green" id="home-month-trend">+0%</div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h3>Goal Progress</h3>
+        <span class="badge badge-new" onclick="openTargetsSheet()">CLICK TO ADJUST TARGETS</span>
+      </div>
+      <div class="goal-progress-card clickable" onclick="adjustDailyGoal()" title="Adjust daily target">
+        <div class="goal-info">
+          <span>Today's Goal</span>
+          <span id="home-goal-today-text">$0 / $2,500</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="home-goal-today-bar" style="width: 0%; background-color: #22c55e;"></div>
+        </div>
+        <div class="goal-percent" id="home-goal-today-pct">0%</div>
+      </div>
+      <div style="margin:0 20px 12px">
+        <div style="display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:8px">
+          <div style="font-weight:700;color:#374151">Today's Clients</div>
+          <div id="home-goal-today-clients-text" style="font-weight:700;color:#374151">0 / 5</div>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="home-goal-today-clients-bar" style="width:0%;background:#f59e0b;height:6px;border-radius:6px"></div>
+        </div>
+      </div>
+      <div class="goal-progress-card clickable" onclick="adjustWeeklyGoal()" title="Adjust weekly target">
+        <div class="goal-info">
+          <span>Weekly Goal</span>
+          <span id="home-goal-week-text">$0 / $15,000</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="home-goal-week-bar" style="width: 0%; background-color: #3b82f6;"></div>
+        </div>
+        <div class="goal-percent" id="home-goal-week-pct">0%</div>
+      </div>
+      <div style="margin:0 20px 12px">
+        <div style="display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:8px">
+          <div style="font-weight:700;color:#374151">Weekly Clients</div>
+          <div id="home-goal-week-clients-text" style="font-weight:700;color:#374151">0 / 20</div>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="home-goal-week-clients-bar" style="width:0%;background:#f97316;height:6px;border-radius:6px"></div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h3>Activity Tracker</h3>
+      </div>
+      <div class="activity-card">
+        <div class="activity-header">
+          <div class="activity-icon-wrap">
+            <span class="material-icons-round">phone</span>
+          </div>
+          <div>
+            <h4>Total Calls</h4>
+            <p>Outbound Outreach</p>
+          </div>
+        </div>
+        <div class="activity-stats">
+          <div class="stat-item">
+            <div class="stat-label">TODAY</div>
+            <div class="stat-value" id="stat-calls-today">0</div>
+            <div class="stat-trend green">+0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">THIS WEEK</div>
+            <div class="stat-value" id="stat-calls-week">0</div>
+            <div class="stat-trend green">+0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">MONTHLY</div>
+            <div class="stat-value" id="stat-calls-month">0</div>
+            <div class="stat-trend green">+0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card purple">
+          <span class="material-icons-round summary-icon">bolt</span>
+          <div class="summary-value" id="stat-deals-closed">0</div>
+          <div class="summary-label">DEALS CLOSED</div>
+        </div>
+        <div class="summary-card yellow">
+          <span class="material-icons-round summary-icon">timer</span>
+          <div class="summary-value" id="stat-avg-talk">0h</div>
+          <div class="summary-label">AVG TALK TIME</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE: LEADS ===== -->
+    <section id="page-leads" class="page">
+      <header class="top-bar">
+        <h1 class="top-bar-title" style="flex:1">Leads</h1>
+        <span class="sync-sm" id="leads-sync-text">LAST SYNC: 2M AGO</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div id="backend-status-leads" class="backend-status offline" title="Backend connection status"><span class="signal-dot"></span> <small id="backend-status-text-leads">No API_URL</small></div>
+          <button class="icon-btn" id="open-backend-btn-leads" onclick="openBackend()" title="Open backend (Web App)"><span class="material-icons-round">cloud</span></button>
+          <button class="icon-btn" onclick="refreshData()"><span class="material-icons-round">sync</span></button>
+        </div>
+      </header>
+      <div class="search-wrap">
+        <span class="material-icons-round s-icon">search</span>
+        <input type="text" id="search-input" placeholder="Search leads..." oninput="renderLeadsList()" />
+        <button class="icon-btn" onclick="openFilterSheet()"><span class="material-icons-round">tune</span></button>
+      </div>
+      
+      <!-- Campaign Filter -->
+      <div class="filter-section">
+        <label class="filter-label">Campaign Filter:</label>
+        <select id="campaign-filter" onchange="setCampaignFilter(this.value)" class="campaign-select">
+          <option value="">Select Campaign to Filter</option>
+          <option value="all">All Campaigns</option>
+        </select>
+      </div>
+      
+      <div class="pill-strip" id="status-pills">
+        <button class="pill active" onclick="setStatusFilter('all',this)">All Leads</button>
+        <button class="pill" onclick="setStatusFilter('New',this)">New</button>
+        <button class="pill" onclick="setStatusFilter('Interested',this)">Interested</button>
+        <button class="pill" onclick="setStatusFilter('Follow-up',this)">Follow-up</button>
+        <button class="pill" onclick="setStatusFilter('BM Meeting',this)">BM Meeting</button>
+        <button class="pill" onclick="setStatusFilter('Not Interested',this)">Not Interested</button>
+      </div>
+      <div class="premium-leads-list" id="leads-list"></div>
+    </section>
+
+    <!-- ===== PAGE: LEAD DETAIL ===== -->
+    <section id="page-lead-detail" class="page">
+      <header class="top-bar">
+        <button class="icon-btn" onclick="switchTab('leads')"><span class="material-icons-round">arrow_back</span></button>
+        <h1 class="top-bar-title" style="flex:1" id="lead-detail-name">Lead Details</h1>
+        <button class="icon-btn" onclick="openEditSheet(selectedLeadId)"><span class="material-icons-round">edit</span></button>
+      </header>
+      
+      <div class="detail-body">
+        <!-- Lead Info Card -->
+        <div class="detail-card">
+          <div class="detail-header">
+            <div class="avatar-lead large" id="detail-avatar">JD</div>
+            <div class="detail-info">
+              <h2 id="detail-name">John Doe</h2>
+              <p id="detail-phone">+1 (555) 123-4567</p>
+              <p id="detail-email" style="display:none"></p>
+              <p id="detail-website" style="display:none"></p>
+              <p id="detail-campaign" style="display:none"></p>
+              <p id="detail-owner" class="owner-info"><span class="material-icons-round">person</span>Owner: Charan</p>
+            </div>
+          </div>
+          <div class="detail-status-wrap">
+            <h4>Status</h4>
+            <div class="status-box" id="detail-status-box" onclick="openStatusSheet(selectedLeadId)">
+              <span class="badge" id="detail-status-badge">NEW</span>
+              <span class="material-icons-round">edit</span>
+            </div>
+            <p class="status-hint">Click to edit</p>
+          </div>
+        </div>
+
+        <!-- Actions Section -->
+        <div class="detail-section">
+          <h3 class="detail-sec-title">Quick Actions</h3>
+          <div class="action-grid">
+            <button class="action-btn" onclick="recordCall(selectedLeadId)" title="Record a call">
+              <span class="material-icons-round">phone</span>
+              <span>Call</span>
+              <span class="call-count" id="call-count-badge">0</span>
+            </button>
+            <button class="action-btn" onclick="openWhatsApp(selectedLeadId)" title="Send WhatsApp">
+              <span class="material-icons-round">chat</span>
+              <span>WhatsApp</span>
+              <span class="msg-count" id="whatsapp-count-badge">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Call History -->
+        <div class="detail-section">
+          <h3 class="detail-sec-title">Call History</h3>
+          <div class="history-list" id="call-history-list">
+            <p class="empty-text">No calls yet</p>
+          </div>
+        </div>
+
+        <!-- WhatsApp History -->
+        <div class="detail-section">
+          <h3 class="detail-sec-title">WhatsApp Interactions</h3>
+          <div class="history-list" id="whatsapp-history-list">
+            <p class="empty-text">No WhatsApp interactions yet</p>
+          </div>
+        </div>
+
+        <!-- Status Change History -->
+        <div class="detail-section">
+          <h3 class="detail-sec-title">Status History</h3>
+          <div class="history-list" id="status-history-list">
+            <p class="empty-text">No status changes yet</p>
+          </div>
+        </div>
+
+        <!-- Notes Section -->
+        <div class="detail-section">
+          <h3 class="detail-sec-title">Notes</h3>
+          <textarea id="lead-notes" class="lead-notes" placeholder="Add notes about this lead..." onchange="saveLeadNotes(selectedLeadId)"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE: ADD LEAD ===== -->
+    <section id="page-add" class="page">
+      <header class="top-bar">
+        <button class="icon-btn" onclick="switchTab('home')"><span class="material-icons-round">arrow_back</span></button>
+        <h1 class="top-bar-title" style="flex:1">Add Lead</h1>
+      </header>
+      <div class="form-body">
+        <h2 class="form-h">Add Details</h2>
+        <p class="form-sub">Fill in the information to create a new record.</p>
+        <label class="lbl">Full Name</label>
+        <div class="field"><input type="text" id="add-name" placeholder="e.g. Sarah Connor" /></div>
+        <label class="lbl">Phone Number</label>
+        <div class="field has-trail"><input type="tel" id="add-phone" placeholder="+1 (555) 000-0000" /><span class="material-icons-round trail-icon">phone</span></div>
+        <label class="lbl">Email (optional)</label>
+        <div class="field has-trail"><input type="email" id="add-email" placeholder="name@company.com" /><span class="material-icons-round trail-icon">mail</span></div>
+        <label class="lbl">Owner</label>
+        <div class="field has-trail sel-wrap"><select id="add-owner"><option value="">Select Owner</option></select><span class="material-icons-round trail-icon">expand_more</span></div>
+        <label class="lbl">Status</label>
+        <div class="field has-trail sel-wrap"><select id="add-status" disabled><option value="New">New</option></select><span class="def-badge">DEFAULT</span><span class="material-icons-round trail-icon">expand_more</span></div>
+        <p class="auto-sync"><span class="material-icons-round">sync</span> Auto-syncing to Google Sheets</p>
+      </div>
+      <div class="sticky-bot"><button class="btn-primary" onclick="submitAddLead()">Add Lead <span class="material-icons-round">person_add</span></button></div>
+    </section>
+
+    <!-- ===== PAGE: REPORTS ===== -->
+    <section id="page-reports" class="page">
+      <header class="top-bar">
+        <h1 class="top-bar-title" style="flex:1">Reports</h1>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div id="backend-status-reports" class="backend-status offline"><span class="signal-dot"></span> <small id="backend-status-text-reports">No API_URL</small></div>
+          <button class="link-btn" onclick="initBackend()">Init Sheet</button>
+          <button class="link-btn" onclick="openBackend()">Open Backend</button>
+        </div>
+      </header>
+      <div class="reports-body">
+        <h3 class="sec-title">Owner-wise Summary</h3>
+        <div class="grid2" id="rpt-owners"></div>
+        <h3 class="sec-title" style="margin-top:24px">Status-wise Summary</h3>
+        <div class="grid2" id="rpt-statuses"></div>
+        <h3 class="sec-title" style="margin-top:24px">Owner × Status Breakdown</h3>
+        <div class="tbl-wrap"><table class="rpt-tbl" id="rpt-cross"></table></div>
+      </div>
+    </section>
+
+    <!-- ===== PAGE: TASKS ===== -->
+    <section id="page-tasks" class="page">
+      <header class="top-bar">
+        <h1 class="top-bar-title" style="flex:1">Tasks & Goals</h1>
+        <button class="icon-btn" onclick="openAddTaskSheet()"><span class="material-icons-round">add_task</span></button>
+      </header>
+
+      <!-- Goals Overview -->
+      <div class="sec-head">
+        <h3>This Week's Progress</h3>
+      </div>
+      <div class="goals-container">
+        <div class="goal-card-modern">
+          <div class="goal-card-header">
+            <span class="material-icons-round ic-green">payments</span>
+            <div class="goal-titles">
+              <h4>Money Goal</h4>
+              <p>Weekly Target</p>
+            </div>
+          </div>
+          <div class="goal-progress-info">
+            <span id="money-goal-progress">$0 / $5,000</span>
+            <span id="money-goal-percent">0%</span>
+          </div>
+          <div class="progress-bar-container large">
+            <div id="money-goal-bar" class="progress-bar" style="width: 0%; background: #22c55e;"></div>
+          </div>
+        </div>
+
+        <div class="goal-card-modern">
+          <div class="goal-card-header">
+            <span class="material-icons-round ic-blue">assignment_turned_in</span>
+            <div class="goal-titles">
+              <h4>Tasks Completed</h4>
+              <p>Weekly Target</p>
+            </div>
+          </div>
+          <div class="goal-progress-info">
+            <span id="task-goal-progress">0 / 25</span>
+            <span id="task-goal-percent">0%</span>
+          </div>
+          <div class="progress-bar-container large">
+            <div id="task-goal-bar" class="progress-bar" style="width: 0%; background: #3b82f6;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h3>Monthly Revenue</h3>
+        <span class="badge badge-interested" id="monthly-money-target">$20,000 Target</span>
+      </div>
+      <div class="goal-progress-card">
+        <div class="goal-info">
+          <span>April Revenue</span>
+          <span id="monthly-money-progress">$0 / $20,000</span>
+        </div>
+        <div class="progress-bar-container">
+          <div id="monthly-money-bar" class="progress-bar" style="width: 0%; background-color: #8b5cf6;"></div>
+        </div>
+        <div class="goal-percent" id="monthly-money-percent">0%</div>
+      </div>
+
+      <!-- Today's Tasks -->
+      <div class="sec-head">
+        <h3>Today's To-Do</h3>
+        <div class="task-filters">
+          <button class="link-btn" onclick="clearCompletedTasks()">Clear Done</button>
+        </div>
+      </div>
+      
+      <div class="task-list-detailed" id="detailed-task-list">
+        <!-- Tasks will be rendered here -->
+        <div class="empty">
+          <span class="material-icons-round">playlist_add_check</span>
+          <p>No tasks for today. Add one to get started!</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-import" class="page">
+        <header class="top-bar">
+          <h1 class="top-bar-title" style="flex:1">Import Leads</h1>
+        </header>
+        <div class="form-body">
+          <div class="pill-strip">
+            <button class="pill active" onclick="setImportMode('single',this)">Single Lead</button>
+            <button class="pill" onclick="setImportMode('csv',this)">CSV Import</button>
+          </div>
+
+          <div id="import-single-wrap">
+          <h2 class="form-h">Add Single Lead</h2>
+          <p class="form-sub">Quick add one lead (phone number) or import a CSV below.</p>
+
+          <label class="lbl">Campaign Name</label>
+          <div class="field">
+            <input type="text" id="import-campaign-name" placeholder="e.g. Q2 Marketing Push">
+          </div>
+
+          <label class="lbl">Business Name</label>
+          <div class="field">
+            <input type="text" id="single-business-name" placeholder="e.g. Acme Corp">
+          </div>
+
+          <label class="lbl">Phone Number</label>
+          <div class="field">
+            <input type="tel" id="single-phone" placeholder="+1 (555) 000-0000">
+          </div>
+
+          <label class="lbl">Email (optional)</label>
+          <div class="field">
+            <input type="email" id="single-email" placeholder="name@company.com">
+          </div>
+
+          <label class="lbl">Website (optional)</label>
+          <div class="field">
+            <input type="url" id="single-website" placeholder="https://company.com">
+          </div>
+
+          <label class="lbl">Founder Name (optional)</label>
+          <div class="field">
+            <input type="text" id="single-founder" placeholder="Founder name">
+          </div>
+
+          <label class="lbl">Details (optional)</label>
+          <div class="field">
+            <textarea id="single-details" rows="3" placeholder="Any details..."></textarea>
+          </div>
+
+          <label class="lbl">Summary of Business (optional)</label>
+          <div class="field">
+            <textarea id="single-summary" rows="3" placeholder="Short summary..."></textarea>
+          </div>
+
+          <div style="margin-top:14px">
+            <button class="btn-primary" onclick="addSingleLeadFromImport()"><span class="material-icons-round">person_add</span> Add Lead</button>
+          </div>
+          </div>
+
+          <div id="import-csv-wrap" style="display:none">
+          <h2 class="form-h">Upload CSV</h2>
+          <p class="form-sub">Import leads from a CSV file. Make sure the file has columns for 'Phone Number', 'Email', 'Business Name', 'Website', 'Details', and 'Summary of Business'.</p>
+    
+          <label class="lbl">CSV File</label>
+          <div class="field">
+            <input type="file" id="import-csv-file" accept=".csv">
+          </div>
+    
+          <div class="info-card">
+            <span class="material-icons-round info-ic">info</span>
+            <div>
+              <strong class="info-h">CSV Format</strong>
+              <p>The first row of the CSV should be the header with column names like 'Phone Number', 'Email', etc. The order of columns does not matter.</p>
+            </div>
+          </div>
+          </div>
+        </div>
+        <div class="sticky-bot">
+          <button class="btn-primary" onclick="uploadCSV()">
+            <span class="material-icons-round">upload</span> Upload & Process
+          </button>
+        </div>
+      </section>
+  </div>
+
+  <!-- ===== BOTTOM SHEET: STATUS UPDATE ===== -->
+  <div id="bs-overlay" class="overlay hidden" onclick="closeStatusSheet()"></div>
+  <div id="bs-status" class="bsheet hidden">
+    <div class="bsheet-bar"></div>
+    <div class="bsheet-head"><h2>Update Lead Status</h2><button class="icon-btn" onclick="closeStatusSheet()"><span class="material-icons-round">close</span></button></div>
+    <div class="bs-lead-row">
+      <div class="avatar-lead" id="bs-avatar">SJ</div>
+      <div><h3 id="bs-name">Sarah Jenkins</h3><p>● Current: <span class="cur-st" id="bs-cur">New Lead</span></p></div>
+    </div>
+    <h4 class="bs-label">SELECT NEW STATUS</h4>
+    <div class="st-grid">
+      <button class="st-card st-green" data-st="Interested" onclick="pickStatus(this)"><span class="material-icons-round">sentiment_satisfied</span><span>Interested</span></button>
+      <button class="st-card st-yellow" data-st="Follow-up" onclick="pickStatus(this)"><span class="material-icons-round">event_repeat</span><span>Follow-up</span></button>
+      <button class="st-card st-purple" data-st="BM Meeting" onclick="pickStatus(this)"><span class="material-icons-round">groups</span><span>BM Meeting</span></button>
+      <button class="st-card st-pink" data-st="Not Interested" onclick="pickStatus(this)"><span class="material-icons-round">thumb_down</span><span>Not Interested</span></button>
+    </div>
+    <h4 class="bs-label">ADDITIONAL NOTES</h4>
+    <textarea id="bs-notes" rows="3" placeholder="Type a quick summary of your call or meeting..."></textarea>
+    <p class="sync-hint">Syncs to Sheets</p>
+    <div style="padding:0 20px 24px"><button class="btn-primary" onclick="confirmStatusUpdate()"><span class="material-icons-round">save</span> Update Lead Status</button></div>
+  </div>
+
+  <!-- ===== BOTTOM SHEET: EDIT ===== -->
+  <div id="edit-overlay" class="overlay hidden" onclick="closeEditSheet()"></div>
+  <div id="bs-edit" class="bsheet hidden">
+    <div class="bsheet-bar"></div>
+    <div class="bsheet-head"><h2>Edit Lead</h2><button class="icon-btn" onclick="closeEditSheet()"><span class="material-icons-round">close</span></button></div>
+    <div class="form-body compact">
+      <label class="lbl">Full Name</label><div class="field"><input type="text" id="edit-name" /></div>
+      <label class="lbl">Phone</label><div class="field"><input type="tel" id="edit-phone" /></div>
+      <label class="lbl">Owner</label><div class="field sel-wrap"><select id="edit-owner"></select></div>
+    </div>
+    <div style="padding:0 20px 20px">
+      <button class="btn-primary" onclick="confirmEdit()"><span class="material-icons-round">save</span> Save Changes</button>
+      <button class="btn-danger" style="margin-top:10px" onclick="confirmDelete()"><span class="material-icons-round">delete</span> Delete Lead</button>
+    </div>
+  </div>
+
+  <!-- ===== BOTTOM SHEET: TARGETS EDIT ===== -->
+  <div id="targets-overlay" class="overlay hidden" onclick="closeTargetsSheet()"></div>
+  <div id="bs-targets" class="bsheet hidden">
+    <div class="bsheet-bar"></div>
+    <div class="bsheet-head"><h2>Edit Targets</h2><button class="icon-btn" onclick="closeTargetsSheet()"><span class="material-icons-round">close</span></button></div>
+    <div class="form-body compact">
+      <label class="lbl">Daily Money Goal ($)</label>
+      <div class="field"><input type="number" id="target-daily-money" /></div>
+
+      <label class="lbl">Weekly Money Goal ($)</label>
+      <div class="field"><input type="number" id="target-weekly-money" /></div>
+
+      <label class="lbl">Daily Clients Goal (count)</label>
+      <div class="field"><input type="number" id="target-daily-clients" /></div>
+
+      <label class="lbl">Weekly Clients Goal (count)</label>
+      <div class="field"><input type="number" id="target-weekly-clients" /></div>
+    </div>
+    <div style="padding:0 20px 24px">
+      <button class="btn-primary" onclick="saveTargets()"><span class="material-icons-round">save</span> Save Targets</button>
+    </div>
+  </div>
+
+  <!-- ===== BOTTOM SHEET: FILTER ===== -->
+  <div id="filter-overlay" class="overlay hidden" onclick="closeFilterSheet()"></div>
+  <div id="bs-filter" class="bsheet hidden">
+    <div class="bsheet-bar"></div>
+    <div class="bsheet-head"><h2>Filter Leads</h2><button class="icon-btn" onclick="closeFilterSheet()"><span class="material-icons-round">close</span></button></div>
+    <div class="form-body compact">
+      <label class="lbl">Owner</label><div class="field sel-wrap"><select id="filter-owner" onchange="renderLeadsList()"><option value="all">All Owners</option></select></div>
+      <label class="lbl">Status</label><div class="field sel-wrap"><select id="filter-status-dd" onchange="renderLeadsList()"><option value="all">All Statuses</option><option value="New">New</option><option value="Interested">Interested</option><option value="Follow-up">Follow-up</option><option value="BM Meeting">BM Meeting</option><option value="Not Interested">Not Interested</option></select></div>
+    </div>
+    <div style="padding:0 20px 24px"><button class="btn-primary" onclick="closeFilterSheet()">Apply Filters</button></div>
+  </div>
+
+  <!-- ===== BOTTOM SHEET: CALL TRACKING ===== -->
+  <div id="call-overlay" class="overlay hidden" onclick="closeCallSheet()"></div>
+  <div id="bs-call" class="bsheet hidden">
+    <div class="bsheet-bar"></div>
+    <div class="bsheet-head"><h2>Record Call</h2><button class="icon-btn" onclick="closeCallSheet()"><span class="material-icons-round">close</span></button></div>
+    <div class="form-body compact">
+      <h3 id="call-lead-name" style="margin:10px 0">John Doe</h3>
+      <label class="lbl">Call Date & Time</label>
+      <div class="field"><input type="datetime-local" id="call-datetime" /></div>
+      <label class="lbl">Duration (Minutes)</label>
+      <div class="field"><input type="number" id="call-duration" placeholder="e.g. 5" min="1" value="5" /></div>
+      <label class="lbl">Notes</label>
+      <textarea id="call-notes" rows="4" placeholder="Call summary or important details..."></textarea>
+    </div>
+    <div style="padding:0 20px 24px"><button class="btn-primary" onclick="saveCallRecord()"><span class="material-icons-round">check</span> Save Call</button></div>
+  </div>
+
+  <!-- ===== BOTTOM SHEET: WHATSAPP ===== -->
+  <div id="whatsapp-overlay" class="overlay hidden" onclick="closeWhatsAppSheet()"></div>
+  <div id="bs-whatsapp" class="bsheet hidden">
+    <div class="bsheet-bar"></div>
+    <div class="bsheet-head"><h2>WhatsApp Message</h2><button class="icon-btn" onclick="closeWhatsAppSheet()"><span class="material-icons-round">close</span></button></div>
+    <div class="form-body compact">
+      <h3 id="whatsapp-lead-name" style="margin:10px 0">John Doe</h3>
+      <label class="lbl">Message Type</label>
+      <div class="field sel-wrap">
+        <select id="whatsapp-type">
+          <option value="sent">Message Sent</option>
+          <option value="received">Message Received</option>
+          <option value="call">Audio Call</option>
+          <option value="video">Video Call</option>
+        </select>
+      </div>
+      <label class="lbl">Date & Time</label>
+      <div class="field"><input type="datetime-local" id="whatsapp-datetime" /></div>
+      <label class="lbl">Message Summary</label>
+      <textarea id="whatsapp-notes" rows="4" placeholder="Brief summary of the conversation..."></textarea>
+    </div>
+    <div style="padding:0 20px 24px">
+      <button class="btn-primary" onclick="saveWhatsAppRecord()"><span class="material-icons-round">check</span> Save Interaction</button>
+      <button class="btn-primary" style="margin-top:10px;background:#25d366" onclick="openWhatsAppApp()"><span class="material-icons-round">open_in_new</span> Open WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- ===== BOTTOM SHEET: ADD TASK ===== -->
+  <div id="task-overlay" class="overlay hidden" onclick="closeAddTaskSheet()"></div>
+  <div id="bs-task" class="bsheet hidden">
+    <div class="bsheet-bar"></div>
+    <div class="bsheet-head"><h2>New Task</h2><button class="icon-btn" onclick="closeAddTaskSheet()"><span class="material-icons-round">close</span></button></div>
+    <div class="form-body compact">
+      <label class="lbl">TASK DESCRIPTION</label>
+      <div class="field"><input type="text" id="task-desc" placeholder="e.g. Call 10 new prospects" /></div>
+
+      <div class="grid2" style="margin-top:14px">
+        <div>
+          <label class="lbl">VERSION / TYPE</label>
+          <div class="field sel-wrap">
+            <select id="task-version">
+              <option value="v1.0">v1.0 (Core)</option>
+              <option value="v1.1">v1.1 (Follow-up)</option>
+              <option value="v2.0">v2.0 (Urgent)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="lbl">IMPORTANCE</label>
+          <div class="field sel-wrap">
+            <select id="task-importance">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="critical">Critical</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <label class="lbl">MONEY GOAL IMPACT (Optional)</label>
+      <div class="field has-trail">
+        <input type="number" id="task-money" placeholder="Expected Revenue" />
+        <span class="material-icons-round trail-icon">attach_money</span>
+      </div>
+    </div>
+    <div style="padding:0 20px 24px"><button class="btn-primary" onclick="submitAddTask()"><span class="material-icons-round">add_circle</span> Add Today's Task</button></div>
+  </div>
+
+  <!-- ===== BOTTOM NAV ====== -->
+  <nav class="btm-nav">
+    <button class="nav-item active" data-tab="home" onclick="switchTab('home')"><span class="material-icons-round">home</span><span>Home</span></button>
+    <button class="nav-item" data-tab="leads" onclick="switchTab('leads')"><span class="material-icons-round">people</span><span>Leads</span></button>
+    <button class="nav-fab" data-tab="import" onclick="switchTab('import')"><span class="material-icons-round">add</span></button>
+    <button class="nav-item" data-tab="reports" onclick="switchTab('reports')"><span class="material-icons-round">bar_chart</span><span>Reports</span></button>
+    <button class="nav-item" data-tab="tasks" onclick="switchTab('tasks')"><span class="material-icons-round">assignment</span><span>Tasks</span></button>
+  </nav>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
